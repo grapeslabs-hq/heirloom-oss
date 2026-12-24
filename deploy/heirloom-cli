@@ -1,0 +1,5 @@
+#!/bin/sh
+# Manage accounts on the server: sudo heirloom-cli users (server/cli.js lists the commands).
+cd / || exit 1
+exec runuser -u heirloom -- env HEIRLOOM_ENV_FILE=/etc/heirloom/heirloom.env DATA_DIR=/var/lib/heirloom APP_ENV=production \
+  /opt/nodejs/bin/node /opt/heirloom/current/server/cli.js "$@"

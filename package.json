@@ -1,0 +1,20 @@
+{
+  "name": "heirloom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Family stories, one question at a time: a storyteller answers by email, the family keeps the answers.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "node scripts/build-guide.mjs && node scripts/check-locales.mjs",
+    "start": "node scripts/build-guide.mjs && node server/index.js",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "11.1.0",
+    "qrcode-generator": "2.0.4"
+  }
+}

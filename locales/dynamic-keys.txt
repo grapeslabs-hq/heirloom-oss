@@ -1,0 +1,59 @@
+# the landing page's sections and steps (server/views.js)
+landing.features.*
+landing.storytellers.*
+landing.how.*
+landing.data.*
+landing.show.*
+landing.details.*
+landing.faq.*
+guest.welcome.step*
+project.stat.*
+# the top bar links (server/views.js SECTIONS)
+landing.nav.*
+landing.hero.lead
+landing.hero.lead_nofiles
+# the core loop (server/views-app.js, views-guest.js, emails.js): keys built at run time
+app.status.*
+cadence.*
+theme.*
+flash.*
+project.error.*
+project.notify.*
+guest.notice.*
+stop.done.*
+# emails are written through translatorFor (server/emails.js)
+mail.*
+# chosen by a variable in server/views-guest.js, views-app.js and routes-guest.js
+project.next.source_*
+guest.welcome.day
+guest.welcome.monthday
+guest.already.*
+guest.larger_*
+guest.skipped.*
+guest.paused.*
+guest.thanks.done
+# the uploader's words (server/views-media.js builds data-t-* from a list)
+media.*
+project.hint.adaptive
+# Book Studio's choices (server/views-book.js builds book.theme.<x>, book.size.<x>, book.layout.<x>), the family's notices
+book.theme.*
+book.size.*
+book.layout.*
+# the family member's notices (server/routes-circle.js NOTICES)
+reader.notice.*
+reader.paused
+family.members.joined
+family.members.invited
+# the organizer's home and setup (server/views-app.js builds these from lists)
+home.first.for.*
+setup.rel.*
+setup.cadence.*
+setup.step*
+# chosen by a condition in server/views-app.js and views-guest.js
+project.waiting.heading
+project.next.title
+guest.prompt.ways
+guest.prompt.ways_text
+# the emails about an account (server/emails.js composeAccountEmail); auth.* chosen by a condition
+auth.*
+signin.card.*

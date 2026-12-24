@@ -1,0 +1,59 @@
+/* The printable book and the Preservation sheet: paper first. The page size and margins come from one book-<size>.css (the
+   address of the stylesheet is chosen by the server, so no inline style or named page is needed). On screen the book shows as a
+   sheet of paper; printed, it is the pages. Light colours whatever the theme. */
+.book-doc { background: #e9e4dc; color: #1b1b1b; margin: 0; font-family: Georgia, "Times New Roman", serif; }
+.book-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .6rem 1rem; background: #fffaf2; border-block-end: 1px solid #e6d3bb; font-family: system-ui, sans-serif; }
+.book-bar .hint { margin: 0; flex: 1; min-inline-size: 14rem; color: #6b5646; }
+.book { box-sizing: border-box; background: #fff; margin: 1.5rem auto; box-shadow: 0 2px 14px rgb(0 0 0 / .18); }
+.b-cover { display: grid; align-content: center; justify-items: center; text-align: center; gap: .6em; break-after: page; padding: 2em; box-sizing: border-box; min-block-size: 24em; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.b-cover h1 { font-size: 2.2em; line-height: 1.15; margin: 0; }
+.b-subtitle { font-size: 1.2em; margin: 0; opacity: .85; }
+.b-by { margin: 1.5em 0 0; letter-spacing: .12em; text-transform: uppercase; font-size: .8em; opacity: .85; }
+.b-cover-img { max-inline-size: 70%; max-block-size: 14em; object-fit: cover; border-radius: .3em; margin-block-end: 1em; }
+.b-theme-linen { background: #f3ead9; color: #3a2a1a; }
+.b-theme-forest { background: #234a3a; color: #f3f1e6; }
+.b-theme-rose { background: #e9c5c4; color: #4a2130; }
+.b-theme-midnight { background: #1d2a4a; color: #f1eee4; }
+.b-theme-sand { background: #d9c7a0; color: #2f2512; }
+.b-dedication { break-after: page; display: grid; align-content: center; justify-items: center; text-align: center; min-block-size: 18em; padding: 2em; font-style: italic; font-size: 1.15em; }
+.b-chapter { break-before: page; }
+.b-chapter:first-of-type { break-before: auto; }
+.b-chapter-title { font-size: 1.7em; margin: 0 0 1em; break-after: avoid; padding-block-end: .3em; border-block-end: 1px solid #bbb; }
+.b-story { margin-block-end: 2em; break-inside: auto; }
+.b-story h3 { font-size: 1.15em; margin: 0 0 .15em; break-after: avoid; }
+.b-meta { margin: 0 0 .8em; font-size: .8em; color: #666; font-family: system-ui, sans-serif; break-after: avoid; }
+.b-text p { margin: 0 0 .9em; line-height: 1.55; orphans: 3; widows: 3; }
+.b-photos { display: grid; gap: .5em; margin-block: 1em; break-inside: avoid; }
+.b-photos-1 { grid-template-columns: 1fr; }
+.b-photos-2 { grid-template-columns: 1fr 1fr; }
+.b-photos-3 { grid-template-columns: 1fr 1fr 1fr; }
+.b-photos figure { margin: 0; }
+.b-photos img { display: block; inline-size: 100%; max-block-size: 18em; object-fit: cover; }
+.b-voice { display: flex; align-items: center; gap: .8em; margin-block: 1em; break-inside: avoid; font-family: system-ui, sans-serif; font-size: .75em; color: #444; }
+.b-voice .qr { inline-size: 2.4cm; block-size: 2.4cm; flex: none; }
+.b-voice p { margin: 0; }
+.b-empty { padding: 2em; text-align: center; color: #666; }
+/* Large-print reader and a modern, sans-serif option */
+.book-large .b-text p { font-size: 1.25em; line-height: 1.7; }
+.book-large .b-story h3 { font-size: 1.4em; }
+.book-modern { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.book-modern .b-chapter-title, .book-modern .b-story h3, .book-modern .b-cover h1 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 700; letter-spacing: -.01em; }
+.book-modern .b-text p { line-height: 1.6; }
+/* The Preservation sheet */
+.kit-page { padding: 2.2em 2.4em; line-height: 1.5; }
+.kit-page h1 { font-size: 1.7em; margin-block-start: 0; }
+.kit-page h2 { font-size: 1.1em; margin-block: 1.4em .3em; }
+.kit-page .meta { color: #666; }
+.kit-page p { overflow-wrap: anywhere; }
+@media print {
+  .book-doc { background: #fff; }
+  .book-bar { display: none; }
+  .book { margin: 0; box-shadow: none; max-inline-size: none; inline-size: auto; padding: 0; }
+  .b-cover { min-block-size: 0; block-size: 90vh; }
+}
+/* Phones, on screen only (the printed pages are untouched): the sheet fits the screen, a long word wraps, the bar scrolls away. */
+@media screen { .book-doc .b-text p, .book-doc .b-story h3, .book-doc .b-meta { overflow-wrap: anywhere; } }
+@media screen and (max-width: 640px) {
+  .book-doc .book { padding: 1.25rem 1rem; margin: .75rem auto; }
+  .book-bar { position: static; }
+}
